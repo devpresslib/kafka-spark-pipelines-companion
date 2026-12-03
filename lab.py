@@ -5,6 +5,7 @@ import csv
 import io
 import json
 from pathlib import Path
+import re
 import subprocess
 from uuid import uuid4
 
@@ -28,12 +29,16 @@ def send(project, fixture):
             "--property", "parse.key=true", data=records)
 
 
-def process(project):
-    compose(project, "run", "--rm", "--no-deps", "spark", "/opt/spark/bin/spark-submit",
+def process(project, expected_records):
+    run_log = compose(project, "run", "--rm", "--no-deps", "spark", "/opt/spark/bin/spark-submit",
             "--master", "local[2]", "--conf", "spark.jars.ivy=/work/ivy",
             "--conf", "spark.sql.shuffle.partitions=2", "--conf", "spark.ui.enabled=false",
             "--repositories", "https://repo.maven.apache.org/maven2",
-            "--packages", "org.apache.spark:spark-sql-kafka-0-10_2.13:4.0.1", "/work/stream.py")
+            "--packages", "org.apache.spark:spark-sql-kafka-0-10_2.13:4.0.1", "/work/stream.py", capture=True)
+    observed = re.findall(r"^Committed batch \d+: received (\d+) Kafka records$", run_log, re.M)
+    if sum(map(int, observed)) != expected_records:
+        raise ValueError(f"Expected {expected_records} new Kafka records. Spark output:\n{run_log}")
+    print(run_log, end="", flush=True)
 
 
 def psql(project, sql):
@@ -57,20 +62,20 @@ def verify(project):
             "--partitions", "3", "--replication-factor", "1")
 
     send(project, "opening.ndjson")
-    process(project)
+    process(project, 4)
     opening = hourly(project)
     if metrics(opening) != [("2024-03-01 09:00:00", 2, 1, 4200), ("2024-03-01 10:00:00", 1, 0, 0)]:
         raise ValueError(f"Unexpected opening metrics:\n{opening}")
 
     send(project, "late.ndjson")
-    process(project)
+    process(project, 2)
     late = hourly(project)
     if metrics(late) != [("2024-03-01 09:00:00", 2, 2, 7300), ("2024-03-01 10:00:00", 1, 0, 0)]:
         raise ValueError(f"Unexpected late-event metrics:\n{late}")
 
     send(project, "opening.ndjson")
     send(project, "late.ndjson")
-    process(project)
+    process(project, 6)
     ledger = psql(project, "SELECT COUNT(*) AS unique_events FROM commerce_event;")
     if hourly(project) != late or ledger != "unique_events\n5\n":
         raise ValueError("Repeated delivery changed the metric or the number of unique events")
@@ -80,6 +85,7 @@ def verify(project):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--capture", action="store_true", help="Record CSV only after all integration checks pass")
+    parser.add_argument("--keep", action="store_true", help="Leave this lab's containers and volumes for inspection")
     args = parser.parse_args()
     project = f"kafka-spark-book-{uuid4().hex[:10]}"
     try:
@@ -94,7 +100,10 @@ def main():
                 raise ValueError(f"Output changed: {name}")
         print("PASS: opening metrics, late payment, duplicate delivery, checkpoint reuse, and replay.")
     finally:
-        compose(project, "down", "--volumes")
+        if args.keep:
+            print(f"Retained Compose project {project}. Inspect with docker compose -p {project} ps.", flush=True)
+        else:
+            compose(project, "down", "--volumes")
 
 
 if __name__ == "__main__":

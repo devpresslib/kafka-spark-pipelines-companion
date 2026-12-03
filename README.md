@@ -12,7 +12,9 @@ python lab.py
 
 The verifier builds the Spark lab image, starts an isolated Compose project, runs the opening and late-message batches, then re-delivers both batches. It compares newly computed results with the saved CSVs and removes the containers and named volumes it created. Images remain available for future reader runs. The first run downloads pinned container and library dependencies.
 
-Use `python lab.py --capture` to regenerate the CSVs after all checks pass. The workflow uses its own generated Compose project name, so it does not reset your other databases. Container-only PostgreSQL credentials in the Compose file are synthetic lab settings. The lab publishes no service ports to the host.
+Use `python lab.py --capture` to regenerate the CSVs after all checks pass. The verifier checks that Spark consumes only the 4, 2, and 6 newly published records in the three stages. Use `python lab.py --keep` if you want to inspect the containers and the checkpoint after the run. The script prints the unique Compose project name. From this repository, use `docker compose -p PROJECT ps` or `docker compose -p PROJECT logs` with that name. When you no longer need that lab's data, remove its containers and volumes with `docker compose -p PROJECT down --volumes`.
+
+The workflow uses its own generated Compose project name, so it does not reset your other databases. Container-only PostgreSQL credentials in the Compose file are synthetic lab settings. The lab publishes no service ports to the host.
 
 ## Repository map
 

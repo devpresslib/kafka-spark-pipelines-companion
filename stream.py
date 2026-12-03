@@ -34,16 +34,17 @@ def write_batch(frame, batch_id):
                 INSERT INTO commerce_event
                     (event_id, order_id, event_type, occurred_at, published_at, amount_cents)
                 VALUES (%s, %s, %s, %s::timestamptz, %s::timestamptz, %s)
-                ON CONFLICT (event_id) DO UPDATE SET event_id = EXCLUDED.event_id
-                WHERE (commerce_event.order_id, commerce_event.event_type,
-                       commerce_event.occurred_at, commerce_event.published_at,
-                       commerce_event.amount_cents) =
-                      (EXCLUDED.order_id, EXCLUDED.event_type, EXCLUDED.occurred_at,
-                       EXCLUDED.published_at, EXCLUDED.amount_cents)
+                ON CONFLICT (event_id) DO NOTHING
                 RETURNING event_id
                 """, payload).fetchone()
             if stored is None:
-                raise ValueError(f"Conflicting payload for event {event.event_id}")
+                matches = db.execute("""
+                    SELECT (order_id, event_type, occurred_at, published_at, amount_cents) =
+                           (%s, %s, %s::timestamptz, %s::timestamptz, %s)
+                    FROM commerce_event WHERE event_id = %s
+                    """, (*payload[1:], event.event_id)).fetchone()
+                if matches != (True,):
+                    raise ValueError(f"Conflicting payload for event {event.event_id}")
     print(f"Committed batch {batch_id}: received {len(records)} Kafka records", flush=True)
 
 
