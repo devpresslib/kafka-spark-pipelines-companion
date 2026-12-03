@@ -1,0 +1,4 @@
+{"event_id":"e-101","order_id":"o-1","event_type":"order_placed","occurred_at":"2024-03-01T09:03:00Z","published_at":"2024-03-01T09:03:00Z","amount_cents":4200}
+{"event_id":"e-102","order_id":"o-2","event_type":"order_placed","occurred_at":"2024-03-01T09:09:00Z","published_at":"2024-03-01T09:09:00Z","amount_cents":3100}
+{"event_id":"e-103","order_id":"o-1","event_type":"payment_captured","occurred_at":"2024-03-01T09:10:00Z","published_at":"2024-03-01T09:10:00Z","amount_cents":4200}
+{"event_id":"e-104","order_id":"o-3","event_type":"order_placed","occurred_at":"2024-03-01T10:01:00Z","published_at":"2024-03-01T10:01:00Z","amount_cents":2500}
