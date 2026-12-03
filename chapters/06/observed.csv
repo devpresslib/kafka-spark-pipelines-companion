@@ -1,0 +1,6 @@
+stage,window_start_utc,captured_cents
+baseline,09:00,4200
+accepted,09:00,4500
+advanced,09:25,100
+after-late,09:00,4500
+after-late,09:25,120

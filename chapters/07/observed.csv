@@ -1,0 +1,5 @@
+stage,event_rows,paid_orders,captured_cents
+first,1,1,2500
+same-event,1,1,2500
+earlier-second-capture,2,1,5000
+after-conflict-rollback,2,1,5000

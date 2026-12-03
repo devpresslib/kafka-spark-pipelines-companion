@@ -1,0 +1,6 @@
+fixture_offset,v1 only,v1 and v2
+7,unsupported_version,accepted
+8,unsupported_version,duplicate
+9,unsupported_version,identity_conflict
+10,unsupported_version,unsupported_version
+11,invalid_json,invalid_json

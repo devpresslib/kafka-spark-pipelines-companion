@@ -1,0 +1,7 @@
+partition,offset,key,event_id,event_type
+0,0,o-1,e-101,order_placed
+0,1,o-2,e-102,order_placed
+0,2,o-1,e-103,payment_captured
+0,3,o-2,e-105,payment_captured
+0,4,o-1,e-103,payment_captured
+1,0,o-3,e-104,order_placed

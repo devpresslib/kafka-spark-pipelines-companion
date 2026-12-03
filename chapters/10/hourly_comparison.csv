@@ -1,0 +1,5 @@
+decoder,hour_utc,placed,paid,captured_cents
+v1 only,09:00,3,2,7300
+v1 only,10:00,1,0,0
+v1 and v2,09:00,3,3,8100
+v1 and v2,10:00,1,0,0

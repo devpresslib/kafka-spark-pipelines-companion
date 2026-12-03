@@ -1,0 +1,12 @@
+stage,order_id,capture_id
+opening,o-1,e-103
+late but eligible,o-1,e-103
+late but eligible,o-2,e-105
+advanced,o-1,e-103
+advanced,o-2,e-105
+advanced,o-3,unmatched
+advanced,o-advance,e-advance-pay
+after eviction,o-1,e-103
+after eviction,o-2,e-105
+after eviction,o-3,unmatched
+after eviction,o-advance,e-advance-pay

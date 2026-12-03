@@ -1,0 +1,6 @@
+{"event_id":"e-106","order_id":"o-4","event_type":"order_placed","occurred_at":"2024-03-01T09:14:00Z","published_at":"2024-03-01T09:14:00Z","amount_cents":800}
+{"schema_version":2,"event_id":"e-107","order_id":"o-4","event_type":"payment_captured","occurred_at":"2024-03-01T09:20:00Z","published_at":"2024-03-01T10:20:00Z","money":{"currency":"USD","minor":800}}
+{"schema_version":2,"event_id":"e-103","order_id":"o-1","event_type":"payment_captured","occurred_at":"2024-03-01T09:10:00Z","published_at":"2024-03-01T09:10:00Z","money":{"currency":"USD","minor":4200}}
+{"schema_version":2,"event_id":"e-103","order_id":"o-1","event_type":"payment_captured","occurred_at":"2024-03-01T09:10:00Z","published_at":"2024-03-01T09:10:00Z","money":{"currency":"USD","minor":4300}}
+{"schema_version":3,"event_id":"e-108","order_id":"o-4","event_type":"payment_captured","occurred_at":"2024-03-01T09:20:00Z","published_at":"2024-03-01T10:21:00Z","amount_cents":800}
+{"event_id":"e-invalid",

@@ -1,0 +1,7 @@
+fixture,event_id,kafka_key,event_type,delivery
+opening.ndjson,e-101,o-1,order_placed,first
+opening.ndjson,e-102,o-2,order_placed,first
+opening.ndjson,e-103,o-1,payment_captured,first
+opening.ndjson,e-104,o-3,order_placed,first
+late.ndjson,e-105,o-2,payment_captured,first
+late.ndjson,e-103,o-1,payment_captured,repeat

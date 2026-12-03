@@ -1,0 +1,26 @@
+[
+  {
+    "id": "late_payment_open",
+    "stage": "opening",
+    "as_of": "2024-03-01T10:02:00Z",
+    "hour_utc": "2024-03-01T09:00:00Z",
+    "source_sealed": false,
+    "expected_event_ids": ["e-101", "e-102", "e-103", "e-105"]
+  },
+  {
+    "id": "late_payment_recovered",
+    "stage": "after_late",
+    "as_of": "2024-03-01T10:07:00Z",
+    "hour_utc": "2024-03-01T09:00:00Z",
+    "source_sealed": true,
+    "expected_event_ids": ["e-101", "e-102", "e-103", "e-105"]
+  },
+  {
+    "id": "next_hour_closed",
+    "stage": "after_late",
+    "as_of": "2024-03-01T11:05:00Z",
+    "hour_utc": "2024-03-01T10:00:00Z",
+    "source_sealed": true,
+    "expected_event_ids": ["e-104"]
+  }
+]

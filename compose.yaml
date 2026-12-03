@@ -50,6 +50,8 @@ services:
     volumes:
       - checkpoint:/work/checkpoint
       - ivy:/work/ivy
+      - ./chapters:/work/chapters:ro
+      - ./events:/work/events:ro
 volumes:
   broker:
   pgdata:

@@ -55,7 +55,7 @@ def metrics(raw):
             for r in csv.DictReader(io.StringIO(raw))]
 
 
-def verify(project):
+def verify(project, observe=None):
     compose(project, "up", "-d", "--wait", "kafka", "postgres")
     compose(project, "exec", "-T", "kafka", f"{KAFKA_BIN}/kafka-topics.sh",
             "--bootstrap-server", "kafka:9092", "--create", "--topic", TOPIC,
@@ -66,12 +66,16 @@ def verify(project):
     opening = hourly(project)
     if metrics(opening) != [("2024-03-01 09:00:00", 2, 1, 4200), ("2024-03-01 10:00:00", 1, 0, 0)]:
         raise ValueError(f"Unexpected opening metrics:\n{opening}")
+    if observe:
+        observe(project, "opening")
 
     send(project, "late.ndjson")
     process(project, 2)
     late = hourly(project)
     if metrics(late) != [("2024-03-01 09:00:00", 2, 2, 7300), ("2024-03-01 10:00:00", 1, 0, 0)]:
         raise ValueError(f"Unexpected late-event metrics:\n{late}")
+    if observe:
+        observe(project, "after_late")
 
     send(project, "opening.ndjson")
     send(project, "late.ndjson")

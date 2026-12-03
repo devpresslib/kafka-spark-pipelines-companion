@@ -1,0 +1,70 @@
+[
+  {
+    "schema_version": 1,
+    "snapshot_id": "late_payment_open",
+    "as_of": "2024-03-01T10:02:00Z",
+    "hour_start_utc": "2024-03-01T09:00:00Z",
+    "hour_end_utc": "2024-03-01T10:00:00Z",
+    "status": "partial",
+    "metrics": {
+      "orders_placed": 2,
+      "paid_orders": 1,
+      "captured_cents": 4200
+    },
+    "coverage": {
+      "basis": "synthetic_source_manifest",
+      "source_sealed": false,
+      "expected_events": 4,
+      "observed_events": 3,
+      "missing_event_ids": [
+        "e-105"
+      ],
+      "unexpected_event_ids": []
+    },
+    "latest_observed_publish_at": "2024-03-01T09:10:00Z"
+  },
+  {
+    "schema_version": 1,
+    "snapshot_id": "late_payment_recovered",
+    "as_of": "2024-03-01T10:07:00Z",
+    "hour_start_utc": "2024-03-01T09:00:00Z",
+    "hour_end_utc": "2024-03-01T10:00:00Z",
+    "status": "complete",
+    "metrics": {
+      "orders_placed": 2,
+      "paid_orders": 2,
+      "captured_cents": 7300
+    },
+    "coverage": {
+      "basis": "synthetic_source_manifest",
+      "source_sealed": true,
+      "expected_events": 4,
+      "observed_events": 4,
+      "missing_event_ids": [],
+      "unexpected_event_ids": []
+    },
+    "latest_observed_publish_at": "2024-03-01T10:06:00Z"
+  },
+  {
+    "schema_version": 1,
+    "snapshot_id": "next_hour_closed",
+    "as_of": "2024-03-01T11:05:00Z",
+    "hour_start_utc": "2024-03-01T10:00:00Z",
+    "hour_end_utc": "2024-03-01T11:00:00Z",
+    "status": "complete",
+    "metrics": {
+      "orders_placed": 1,
+      "paid_orders": 0,
+      "captured_cents": 0
+    },
+    "coverage": {
+      "basis": "synthetic_source_manifest",
+      "source_sealed": true,
+      "expected_events": 1,
+      "observed_events": 1,
+      "missing_event_ids": [],
+      "unexpected_event_ids": []
+    },
+    "latest_observed_publish_at": "2024-03-01T10:01:00Z"
+  }
+]

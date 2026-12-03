@@ -1,0 +1,4 @@
+comparison,decision,delta_cents,next_step
+recheck,same_hour_revision,3100,recheck_source_coverage
+adjacent_closed,observed_decline,-7300,investigate_cause
+incomplete_baseline,defer_comparison,-4200,recheck_source_coverage

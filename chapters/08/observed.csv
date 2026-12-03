@@ -1,0 +1,4 @@
+stage,batch_attempts,ledger_rows,captured_cents
+after-failure,0,1,4200
+after-restart,0/0,1,4200
+after-idle-run,0/0,1,4200
